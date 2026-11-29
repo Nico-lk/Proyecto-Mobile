@@ -2,9 +2,21 @@ extends Node2D
 
 const EscenaBoss := preload("res://scenes/boss/boss.tscn")
 
+@export var max_drops: int = 20
+
 var boss_spawned: bool = false
+var drops_soltados: int = 0
 
 @onready var trigger: Area2D = $Trigger
+
+func _ready() -> void:
+	drops_soltados = 0
+
+func puede_soltar_drop() -> bool:
+	return max_drops <= 0 or drops_soltados < max_drops
+
+func registrar_drop() -> void:
+	drops_soltados += 1
 
 
 func _on_trigger_body_entered(body: Node2D) -> void:

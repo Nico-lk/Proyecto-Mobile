@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bt5v6m30phdum"]
 
-[ext_resource type="Script" uid="uid://c154if3538c86" path="res://Scenes/enemy/enemy.gd" id="1_muyyy"]
-[ext_resource type="SpriteFrames" path="res://Assets/sprites/Enemigo/spritesheet.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://c154if3538c86" path="res://scenes/enemy/enemy.gd" id="1_muyyy"]
+[ext_resource type="SpriteFrames" uid="uid://d037uem1q7edk" path="res://Assets/sprites/Enemigo/spritesheet.tres" id="2_frames"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_m2g58"]
-radius = 53.08484
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nyv6y"]
+size = Vector2(144, 20)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ykry"]
 radius = 800.0
@@ -20,7 +20,8 @@ animation = &"volar"
 autoplay = "volar"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1697732557]
-shape = SubResource("CircleShape2D_m2g58")
+position = Vector2(3, 0)
+shape = SubResource("RectangleShape2D_nyv6y")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=159937028]
 

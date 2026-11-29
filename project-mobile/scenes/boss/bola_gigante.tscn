@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://eshwik4qh2im"]
+
+[ext_resource type="Script" uid="uid://tb0d4j7mhff7" path="res://scenes/boss/bola_gigante.gd" id="1_h4amh"]
+[ext_resource type="Texture2D" uid="uid://d2eg8hktn7dds" path="res://assets/sprites/Boss/vomito.png" id="2_sprite"]
+[ext_resource type="Shader" uid="uid://cbifwbwylqj3u" path="res://scenes/boss/goo.gdshader" id="3_goo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vomito"]
+radius = 41.01219
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vomito"]
+shader = ExtResource("3_goo")
+shader_parameter/tinte = Color(0.65, 1, 0.35, 1)
+shader_parameter/progreso = 0.0
+shader_parameter/fuerza_ruido = 1.0
+
+[node name="Vomito" type="Area2D" unique_id=1708327226]
+collision_layer = 0
+script = ExtResource("1_h4amh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=733708806]
+position = Vector2(26, 23)
+shape = SubResource("CircleShape2D_vomito")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=532137831]
+material = SubResource("ShaderMaterial_vomito")
+position = Vector2(25.021606, 24.802502)
+scale = Vector2(0.15264136, 0.15264136)
+texture = ExtResource("2_sprite")
+
+[node name="SonidoImpacto" type="AudioStreamPlayer2D" parent="." unique_id=2133947913]

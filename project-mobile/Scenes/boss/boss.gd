@@ -2,22 +2,28 @@ extends CharacterBody2D
 
 const EscenaVomito := preload("res://scenes/boss/vomito.tscn")
 const EscenaGota := preload("res://scenes/boss/gota.tscn")
+const EscenaBicho := preload("res://scenes/enemy/enemy.tscn")
+const EscenaBola := preload("res://scenes/boss/bola_gigante.tscn")
 
 const ATAQUES_POR_DESCANSO: int = 10
 const DURACION_DESCANSO: float = 2.0
 
 @export var velocidad: float = 120.0
-@export var vida_maxima: int = 500
+@export var vida_maxima: int = 1000
 @export var dano_vomito: int = 15
 @export var vomitos_rafaga: int = 5
 @export var pausa_rafaga: float = 0.2
 @export var prob_rafaga: float = 0.3
 @export_range(0.0, 90.0) var abanico_grados: float = 50.0   
 @export_range(0.0, 20.0) var ruido_grados: float = 6.0 
-@export_range(0.0, 1.0) var umbral_furia: float = 0.3
-@export var prob_rafaga_furia: float = 0.7
-@export var multiplicador_furia: float = 1.6 
-@export var vomitos_rafaga_furia: int = 7
+@export var umbral_fase2: float = 0.66
+@export var umbral_fase3: float = 0.33
+@export var multiplicador_fase2: float = 1.3
+@export var multiplicador_fase3: float = 1.8
+@export var prob_rafaga_fase2: float = 0.5
+@export var prob_rafaga_fase3: float = 0.7
+@export var vomitos_rafaga_fase3: int = 7
+
 
 var vida_actual: int
 var jugador: Node2D = null
@@ -27,8 +33,10 @@ var _muriendo: bool = false
 var _descansando: bool = false
 var _ataques: int = 0
 var _tween_descanso: Tween = null
-var _furia: bool = false
 var _espera_base: float
+var _fase: int = 1
+var _cambiando_fase: bool = false
+var _velocidad_base: float
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var punto_vomito: Marker2D = $PuntoVomito
@@ -40,6 +48,7 @@ var _espera_base: float
 
 func _ready() -> void:
 	vida_actual = vida_maxima
+	_velocidad_base = velocidad
 	add_to_group("enemigos")
 
 	var jugadores = get_tree().get_nodes_in_group("player")
@@ -111,13 +120,20 @@ func _physics_process(delta: float) -> void:
 		punto_vomito.position.x = abs(punto_vomito.position.x)
 
 func _on_timer_ataque_timeout() -> void:
-	if atacando or brillando or _muriendo or _descansando:
+	if atacando or brillando or _muriendo or _descansando or _cambiando_fase:
 		return
 	if _ataques >= ATAQUES_POR_DESCANSO:
 		_descansar()
 		return
 
-	var prob := prob_rafaga_furia if _furia else prob_rafaga
+	var prob := prob_rafaga
+	if _fase == 2: prob = prob_rafaga_fase2
+	elif _fase == 3: prob = prob_rafaga_fase3
+	
+	if _fase == 3 and randf() < 0.25:
+		_atacar_bola()
+		return
+
 	if randf() < prob:
 		_atacar_rafaga()
 	else:
@@ -126,6 +142,10 @@ func _on_timer_ataque_timeout() -> void:
 func _atacar() -> void:
 	atacando = true
 	_ataques += 1
+
+	if _fase == 2 and _ataques % 4 == 0:
+		_invocar_bichos()
+
 	sprite.speed_scale = 2.5
 	_cambiar_animacion(&"ataque")
 
@@ -164,7 +184,7 @@ func _atacar_rafaga() -> void:
 
 	var abanico := deg_to_rad(abanico_grados)
 	var ruido := deg_to_rad(ruido_grados)
-	var cantidad := vomitos_rafaga_furia if _furia else vomitos_rafaga
+	var cantidad := vomitos_rafaga_fase3 if _fase == 3 else vomitos_rafaga
 	for i in cantidad:
 		if _muriendo or not is_inside_tree():
 			return
@@ -179,14 +199,60 @@ func _atacar_rafaga() -> void:
 	_cambiar_animacion(&"vuelo")
 	atacando = false
 	
-func _entrar_en_furia() -> void:
-	_furia = true
-	timer_ataque.wait_time = _espera_base / multiplicador_furia
-	# destello para avisar al jugador
+func _atacar_bola() -> void:
+	atacando = true
+	_ataques += 1
+	sprite.speed_scale = 2.5
+	_cambiar_animacion(&"ataque")
+
+	await get_tree().create_timer(0.45).timeout
+	if _muriendo or not is_inside_tree():
+		return
+
+	if jugador and is_instance_valid(jugador):
+		var b = EscenaBola.instantiate()
+		get_tree().current_scene.add_child(b)
+		b.global_position = punto_vomito.global_position
+		b.lanzar(jugador.global_position.x)
+		_sonar(sonido_escupitajo)
+
+	await get_tree().create_timer(0.55).timeout
+	if _muriendo or not is_inside_tree():
+		return
+	sprite.speed_scale = 1.0
+	_cambiar_animacion(&"vuelo")
+	atacando = false
+	
+func _invocar_bichos() -> void:
+	for i in 2:
+		var b = EscenaBicho.instantiate()
+		get_tree().current_scene.add_child(b)
+		b.global_position = global_position + Vector2(randf_range(-200, 200), randf_range(-80, 80))
+
+func _cambiar_fase(nueva: int) -> void:
+	_fase = nueva
+	_cambiando_fase = true
+	var mult := multiplicador_fase2 if nueva == 2 else multiplicador_fase3
+	timer_ataque.wait_time = _espera_base / mult
+	velocidad = _velocidad_base * (1.0 + 0.25 * (nueva - 1))
+
+	if _tween_descanso and _tween_descanso.is_valid():
+		_tween_descanso.kill()
+	_descansando = false
+
+	sprite.speed_scale = 1.0
+	_cambiar_animacion(&"ataque")
+	_sonar(sonido_grito)
+
 	var t := create_tween()
 	t.tween_property(sprite, "modulate", Color(0.0, 0.687, 0.0, 1.0), 0.15)
 	t.tween_property(sprite, "modulate", Color(0.009, 0.585, 0.329, 1.0), 0.3)
-	_sonar(sonido_grito)
+
+	await get_tree().create_timer(1.5).timeout
+	if _muriendo or not is_inside_tree():
+		return
+	_cambiar_animacion(&"vuelo")
+	_cambiando_fase = false
 
 
 # descanso cada cierta cantidad de ataques, se pone rojo y no ataca
@@ -225,8 +291,11 @@ func recibir_daño(cant: int) -> void:
 	if vida_actual <= 0:
 		_morir()
 		return
-	if not _furia and vida_actual <= vida_maxima * umbral_furia:
-		_entrar_en_furia()
+	var ratio := float(vida_actual) / vida_maxima
+	if _fase == 1 and ratio <= umbral_fase2:
+		_cambiar_fase(2)
+	elif _fase == 2 and ratio <= umbral_fase3:
+		_cambiar_fase(3)
 	var tween = create_tween()
 	tween.tween_property(sprite, "modulate", Color(1, 0.2, 0.2), 0.1)
 	tween.tween_property(sprite, "modulate", Color(1, 1, 1), 0.1)

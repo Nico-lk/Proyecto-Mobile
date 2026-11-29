@@ -8,7 +8,7 @@ const EscenaGota := preload("res://scenes/boss/gota.tscn")
 @export var intervalo_gotas: float = 0.025
 @export var gotas_salpicadura: int = 14
 @export var seguimiento: float = 0.65
-@export var tiempo_seguimiento: float = 0.6
+@export var tiempo_seguimiento: float = 1.5
 
 var direccion: Vector2 = Vector2.DOWN
 

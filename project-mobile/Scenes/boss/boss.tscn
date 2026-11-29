@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://bxnrmwnsn3gg7"]
 
-[ext_resource type="Script" uid="uid://164148a817g3" path="res://Scenes/boss/boss.gd" id="1_boss"]
-[ext_resource type="SpriteFrames" uid="uid://dnik1jgdudofj" path="res://Assets/sprites/Boss/spritesheet_vuelo.tres" id="2_vuelo"]
-[ext_resource type="AudioStream" uid="uid://e5x0k7vrlvv8" path="res://Assets/sonidos/boss/boss_roar.mp3" id="3_66a0n"]
-[ext_resource type="AudioStream" uid="uid://vpr8rwrx05p5" path="res://Assets/sonidos/boss/boss_splitter.mp3" id="4_b0avf"]
-[ext_resource type="AudioStream" uid="uid://txra8gvtbsm8" path="res://Assets/sonidos/boss/boss_flapping.mp3" id="5_pq5c1"]
-[ext_resource type="AudioStream" uid="uid://bl0s58ergp2nc" path="res://Assets/sonidos/boss/boss_explosion.mp3" id="6_edl6j"]
+[ext_resource type="Script" uid="uid://164148a817g3" path="res://scenes/boss/boss.gd" id="1_boss"]
+[ext_resource type="SpriteFrames" uid="uid://dnik1jgdudofj" path="res://assets/sprites/Boss/spritesheet_vuelo.tres" id="2_vuelo"]
+[ext_resource type="AudioStream" uid="uid://e5x0k7vrlvv8" path="res://assets/sonidos/boss/boss_roar.mp3" id="3_66a0n"]
+[ext_resource type="AudioStream" uid="uid://vpr8rwrx05p5" path="res://assets/sonidos/boss/boss_splitter.mp3" id="4_b0avf"]
+[ext_resource type="AudioStream" uid="uid://txra8gvtbsm8" path="res://assets/sonidos/boss/boss_flapping.mp3" id="5_pq5c1"]
+[ext_resource type="AudioStream" uid="uid://bl0s58ergp2nc" path="res://assets/sonidos/boss/boss_explosion.mp3" id="6_edl6j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_boss"]
-radius = 260.0
+radius = 133.06013
 
 [node name="Boss" type="CharacterBody2D" unique_id=624130821 groups=["enemigos"]]
 collision_layer = 2
@@ -21,6 +21,7 @@ animation = &"vuelo"
 autoplay = "vuelo"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=548362650]
+position = Vector2(7, -53)
 shape = SubResource("CircleShape2D_boss")
 
 [node name="PuntoVomito" type="Marker2D" parent="." unique_id=1735304388]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bp5h0ickxola2"]
 
 [ext_resource type="Script" uid="uid://b5vlcadkpskgf" path="res://scenes/pantalla_muerte.gd" id="1_7pwww"]
-[ext_resource type="FontFile" uid="uid://ll6040c1he4m" path="res://Assets/Font/Sterion-BLLld.ttf" id="2_wm6q5"]
+[ext_resource type="AudioStream" uid="uid://b8h0bgofhc6q7" path="res://Assets/audio/UI_Botton.wav" id="3_7fmjb"]
 
 [node name="PantallaMuerte" type="CanvasLayer" unique_id=670193242]
 process_mode = 3
@@ -31,23 +31,30 @@ theme_override_constants/separation = 20
 layout_mode = 2
 
 [node name="ButtonRevivir" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1514328218]
+custom_minimum_size = Vector2(250, 70)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_wm6q5")
 theme_override_font_sizes/font_size = 30
-text = "REVIVIR"
+text = "REVIVIR (VER AD)"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CenterContainer/VBoxContainer/ButtonRevivir" unique_id=515043886]
+stream = ExtResource("3_7fmjb")
 
 [node name="BotonReintentar" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1041100709]
 custom_minimum_size = Vector2(250, 70)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_wm6q5")
 theme_override_font_sizes/font_size = 30
 text = "REINTENTAR"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CenterContainer/VBoxContainer/BotonReintentar" unique_id=1758806980]
+stream = ExtResource("3_7fmjb")
 
 [node name="BotonSalir" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1268381042]
 custom_minimum_size = Vector2(250, 70)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_wm6q5")
 theme_override_font_sizes/font_size = 30
 text = "MENU"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CenterContainer/VBoxContainer/BotonSalir" unique_id=882153734]
+stream = ExtResource("3_7fmjb")
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonRevivir" to="." method="_on_button_revivir_pressed"]

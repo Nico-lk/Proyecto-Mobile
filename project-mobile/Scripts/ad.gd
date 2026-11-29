@@ -2,7 +2,7 @@ extends CanvasLayer
 
 signal ad_finished(completed: bool)
 
-const SKIP_DELAY := 5.0
+const SKIP_DELAY := 15.0
 
 @onready var video: VideoStreamPlayer = $Control/VideoStreamPlayer
 @onready var skip_button: BaseButton = $Control/Skip

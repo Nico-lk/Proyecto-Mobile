@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://rdf5d81hmj4w"]
 
 [ext_resource type="Script" uid="uid://ch8d2rws343m0" path="res://Scripts/seleccionar_nivel.gd" id="1_3esmm"]
-[ext_resource type="FontFile" uid="uid://ll6040c1he4m" path="res://Assets/Font/Sterion-BLLld.ttf" id="1_phunf"]
-[ext_resource type="Script" path="res://Scripts/lienzo_adaptable.gd" id="2_hqr5n"]
+[ext_resource type="FontFile" uid="uid://ll6040c1he4m" path="res://Assets/font/Sterion-BLLld.ttf" id="1_phunf"]
+[ext_resource type="Script" uid="uid://dm1ykl0g7slfb" path="res://Scripts/lienzo_adaptable.gd" id="2_hqr5n"]
 [ext_resource type="Texture2D" uid="uid://c3vhngsw5ebec" path="res://Assets/Menu/Iconos/frame_002.png" id="3_hcent"]
-[ext_resource type="Shader" uid="uid://bahf0avir3ql1" path="res://Scenes/menu/menu.gdshader" id="4_qmri6"]
+[ext_resource type="Shader" uid="uid://bahf0avir3ql1" path="res://scenes/menu/menu.gdshader" id="4_qmri6"]
 [ext_resource type="Texture2D" uid="uid://c3c3vfe2ew53y" path="res://Assets/Menu/Iconos/frame_021.png" id="4_vduas"]
 [ext_resource type="AudioStream" uid="uid://b8h0bgofhc6q7" path="res://Assets/audio/UI_Botton.wav" id="6_8pcgv"]
 

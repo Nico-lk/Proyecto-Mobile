@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://eshwik4qh2im"]
 
 [ext_resource type="Script" uid="uid://tb0d4j7mhff7" path="res://scenes/boss/bola_gigante.gd" id="1_h4amh"]
-[ext_resource type="Texture2D" uid="uid://d2eg8hktn7dds" path="res://assets/sprites/Boss/vomito.png" id="2_sprite"]
+[ext_resource type="Texture2D" uid="uid://d2eg8hktn7dds" path="res://Assets/sprites/Boss/vomito.png" id="2_sprite"]
 [ext_resource type="Shader" uid="uid://cbifwbwylqj3u" path="res://scenes/boss/goo.gdshader" id="3_goo"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vomito"]

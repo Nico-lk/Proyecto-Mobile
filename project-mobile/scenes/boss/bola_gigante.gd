@@ -1,7 +1,7 @@
 extends Area2D
 
-const EscenaGota := preload("res://Scenes/boss/gota.tscn")
-const EscenaCharco := preload("res://Scenes/boss/charco.tscn")
+const EscenaGota := preload("res://scenes/boss/gota.tscn")
+const EscenaCharco := preload("res://scenes/boss/charco.tscn")
 
 @export var gravedad: float = 900.0
 @export var tiempo_vuelo: float = 1.1

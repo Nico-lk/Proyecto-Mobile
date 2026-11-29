@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ew6sgw3bx1rc"]
 
 [ext_resource type="Script" uid="uid://y1hccesvhcq2" path="res://Scripts/seleccionar_mejoras.gd" id="1_61taj"]
-[ext_resource type="FontFile" uid="uid://ll6040c1he4m" path="res://Assets/font/Sterion-BLLld.ttf" id="1_dca5o"]
+[ext_resource type="FontFile" uid="uid://ll6040c1he4m" path="res://Assets/Font/Sterion-BLLld.ttf" id="1_dca5o"]
 [ext_resource type="Script" uid="uid://dm1ykl0g7slfb" path="res://Scripts/lienzo_adaptable.gd" id="2_8fti5"]
 [ext_resource type="Shader" uid="uid://bahf0avir3ql1" path="res://scenes/menu/menu.gdshader" id="3_2h14p"]
 [ext_resource type="AudioStream" uid="uid://b8h0bgofhc6q7" path="res://Assets/audio/UI_Botton.wav" id="4_e0d7u"]

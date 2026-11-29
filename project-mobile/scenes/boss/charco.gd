@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 				b.recibir_daño(dano_tick)
 
 	if randf() < 0.04:
-		var g := preload("res://Scenes/boss/gota.tscn").instantiate()
+		var g := preload("res://scenes/boss/gota.tscn").instantiate()
 		g.duracion = randf_range(0.4, 0.7)
 		g.escala_inicial = randf_range(0.02, 0.05)
 		g.velocidad = Vector2(randf_range(-10.0, 10.0), randf_range(-50.0, -20.0))

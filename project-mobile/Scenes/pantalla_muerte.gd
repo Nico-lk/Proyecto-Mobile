@@ -3,8 +3,8 @@ extends CanvasLayer
 signal revivir
 
 @export var ad_scene: PackedScene
-@onready var boton_reintentar: Button = $CenterContainer/VBoxContainer/botonReintentar
-@onready var boton_salir: Button = $CenterContainer/VBoxContainer/botonSalir
+@onready var boton_reintentar: Button = $CenterContainer/VBoxContainer/BotonReintentar
+@onready var boton_salir: Button = $CenterContainer/VBoxContainer/BotonSalir
 @onready var contenedor: CenterContainer = $CenterContainer
 
 func _ready() -> void:
@@ -18,6 +18,15 @@ func mostrar() -> void:
 	get_tree().paused = true
 
 func _on_reintentar() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+func _on_salir() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/menu/menu.tscn")
+
+
+func _on_button_revivir_pressed() -> void:
 	if ad_scene == null:
 		return
 
@@ -33,7 +42,3 @@ func _on_ad_finished(completado: bool) -> void:
 		hide()
 		get_tree().paused = false
 		revivir.emit()
-
-func _on_salir() -> void:
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/menu/menu.tscn")

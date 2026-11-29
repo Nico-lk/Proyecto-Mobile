@@ -13,8 +13,6 @@ var _can_skip := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	video.finished.connect(_on_video_finished)
-	skip_button.pressed.connect(_on_skip_pressed)
 
 	skip_button.hide()
 	skip_label.show()

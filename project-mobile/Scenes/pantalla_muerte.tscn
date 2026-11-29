@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bp5h0ickxola2"]
 
-[ext_resource type="Script" uid="uid://b5vlcadkpskgf" path="res://Scenes/pantalla_muerte.gd" id="1_7pwww"]
+[ext_resource type="Script" uid="uid://b5vlcadkpskgf" path="res://scenes/pantalla_muerte.gd" id="1_7pwww"]
+[ext_resource type="FontFile" uid="uid://ll6040c1he4m" path="res://Assets/Font/Sterion-BLLld.ttf" id="2_wm6q5"]
 
 [node name="PantallaMuerte" type="CanvasLayer" unique_id=670193242]
 process_mode = 3
@@ -29,14 +30,24 @@ theme_override_constants/separation = 20
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1542047386]
 layout_mode = 2
 
-[node name="botonReintentar" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1041100709]
+[node name="ButtonRevivir" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1514328218]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wm6q5")
+theme_override_font_sizes/font_size = 30
+text = "REVIVIR"
+
+[node name="BotonReintentar" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1041100709]
 custom_minimum_size = Vector2(250, 70)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wm6q5")
 theme_override_font_sizes/font_size = 30
 text = "REINTENTAR"
 
-[node name="botonSalir" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1268381042]
+[node name="BotonSalir" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1268381042]
 custom_minimum_size = Vector2(250, 70)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wm6q5")
 theme_override_font_sizes/font_size = 30
 text = "MENU"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonRevivir" to="." method="_on_button_revivir_pressed"]

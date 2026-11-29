@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bp5h0ickxola2"]
 
 [ext_resource type="Script" uid="uid://b5vlcadkpskgf" path="res://scenes/pantalla_muerte.gd" id="1_7pwww"]
-[ext_resource type="AudioStream" uid="uid://b8h0bgofhc6q7" path="res://Assets/audio/UI_Botton.wav" id="3_7fmjb"]
+[ext_resource type="AudioStream" uid="uid://b8h0bgofhc6q7" path="res://assets/audio/UI_Botton.wav" id="3_7fmjb"]
 
 [node name="PantallaMuerte" type="CanvasLayer" unique_id=670193242]
 process_mode = 3

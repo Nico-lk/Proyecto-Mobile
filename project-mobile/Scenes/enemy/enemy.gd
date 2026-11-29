@@ -2,6 +2,12 @@ extends CharacterBody2D
 
 const EscenaParte := preload("res://scenes/enemy/drop.tscn")
 
+const DROPS := [
+	{"tipo": "ala", "peso": 0.6},
+	{"tipo": "colmillo", "peso": 0.3},
+	{"tipo": "nucleo", "peso": 0.1},
+]
+
 @export var vida_maxima: int = 30
 @export var velocidad_vagar: float = 50.0
 @export var velocidad_persecucion: float = 160.0
@@ -19,6 +25,7 @@ const EscenaParte := preload("res://scenes/enemy/drop.tscn")
 @export var cantidad_min: int = 1
 @export var cantidad_max: int = 2
 @export_range(0.0, 1.0) var prob_drop: float = 0.8
+@export var drop_aleatorio: bool = true   # ignora 'parte' y elige al azar
 
 # Sanguijuela
 @export var dano_pegado: int = 5            # daño por tick
@@ -43,6 +50,8 @@ var alejado: float = 0.0
 func _ready() -> void:
 	vida_actual = vida_maxima
 	add_to_group("enemigos")
+	if drop_aleatorio:
+		parte = _elegir_parte()
 	home = global_position
 	elegir_destino()
 	sprite.play("volar")
@@ -205,11 +214,28 @@ func recibir_daño(cantidad: int) -> void:
 	if vida_actual <= 0:
 		morir()
 
+func _elegir_parte() -> String:
+	var r := randf()
+	for d in DROPS:
+		if r < d["peso"]:
+			return d["tipo"]
+		r -= d["peso"]
+	return "ala"
+
 func morir() -> void:
 	despegar()
 	if randf() < prob_drop:
-		call_deferred("_soltar_parte")
+		_intentar_soltar()
 	queue_free()
+
+func _intentar_soltar() -> void:
+	var nivel := get_tree().current_scene
+	if nivel and nivel.has_method("puede_soltar_drop"):
+		if not nivel.call("puede_soltar_drop"):
+			return
+		if nivel.has_method("registrar_drop"):
+			nivel.call("registrar_drop")
+	_soltar_parte(parte, randi_range(cantidad_min, cantidad_max), global_position)
 	
 func _soltar_parte(tipo: String, cantidad: int, pos: Vector2) -> void:
 	var d := EscenaParte.instantiate()
@@ -217,7 +243,6 @@ func _soltar_parte(tipo: String, cantidad: int, pos: Vector2) -> void:
 	d.cantidad = cantidad
 	get_tree().current_scene.add_child(d)
 	d.global_position = pos
-	AvisoDrops.mostrar("+%d %s" % [cantidad, Progreso.NOMBRES_PARTES[tipo]])
 	
 # Se llama cuando el jugador entra a la zona del boss
 func desvanecer() -> void:

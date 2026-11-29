@@ -44,12 +44,12 @@ offset = Vector2(400, 1200)
 transform = Transform2D(1, 0, 0, 1, 400, 1200)
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="CanvasLayer" unique_id=974695341]
-offset_left = -270.0
-offset_top = 256.00003
-offset_right = -230.0
-offset_bottom = 296.00003
+offset_left = -402.99997
+offset_top = -7.000002
+offset_right = -109.976715
+offset_bottom = 231.95349
 scale = Vector2(1.72, 1.72)
-visibility_mode = 1
+joystick_mode = 1
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="CanvasLayer" unique_id=299455568]
 position = Vector2(163.00003, 217.99997)

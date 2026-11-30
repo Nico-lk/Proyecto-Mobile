@@ -149,7 +149,7 @@ func morir() -> void:
 	velocity = Vector2.ZERO
 	# Pequeña pausa para que se vea el golpe antes de mostrar los botones
 	await get_tree().create_timer(0.5).timeout
-	pantalla_muerte.mostrar()
+	pantalla_muerte.mostrar_derrota()
 
 
 func revivir() -> void:

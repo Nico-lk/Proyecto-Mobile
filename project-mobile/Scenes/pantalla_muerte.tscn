@@ -1,12 +1,38 @@
 [gd_scene format=3 uid="uid://bp5h0ickxola2"]
 
 [ext_resource type="Script" uid="uid://b5vlcadkpskgf" path="res://scenes/pantalla_muerte.gd" id="1_7pwww"]
+[ext_resource type="PackedScene" uid="uid://b0xcygqhcyom6" path="res://scenes/anuncio/ad.tscn" id="2_7fmjb"]
+[ext_resource type="Texture2D" uid="uid://ckjf7bt1lyw12" path="res://assets/fondo/derrota.jpg" id="3_5a3kd"]
 [ext_resource type="AudioStream" uid="uid://b8h0bgofhc6q7" path="res://assets/audio/UI_Botton.wav" id="3_7fmjb"]
+[ext_resource type="Texture2D" uid="uid://m6ea5kwbhjoh" path="res://assets/fondo/victoria.jpg" id="3_pf5uu"]
 
 [node name="PantallaMuerte" type="CanvasLayer" unique_id=670193242]
 process_mode = 3
 layer = 10
 script = ExtResource("1_7pwww")
+ad_scene = ExtResource("2_7fmjb")
+
+[node name="Victoria" type="TextureRect" parent="." unique_id=930872522]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_pf5uu")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Derrota" type="TextureRect" parent="." unique_id=1046288107]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_5a3kd")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1243103689]
 anchors_preset = 15
@@ -57,4 +83,14 @@ text = "MENU"
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CenterContainer/VBoxContainer/BotonSalir" unique_id=882153734]
 stream = ExtResource("3_7fmjb")
 
+[node name="ButtonVolver" type="Button" parent="CenterContainer/VBoxContainer" unique_id=90011727]
+custom_minimum_size = Vector2(250, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "VOLVER A LA NAVE"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CenterContainer/VBoxContainer/ButtonVolver" unique_id=1858436565]
+stream = ExtResource("3_7fmjb")
+
 [connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonRevivir" to="." method="_on_button_revivir_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonVolver" to="." method="_on_button_volver_pressed"]

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bctuqot26nkuo"
-path="res://.godot/imported/alas.png-e0652a59bb51fce0e781295117e21c58.ctex"
+path="res://.godot/imported/alas.png-d898f69902047728d8747639a6681372.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/Drops/alas.png"
-dest_files=["res://.godot/imported/alas.png-e0652a59bb51fce0e781295117e21c58.ctex"]
+source_file="res://assets/sprites/Drops/alas.png"
+dest_files=["res://.godot/imported/alas.png-d898f69902047728d8747639a6681372.ctex"]
 
 [params]
 

@@ -15,7 +15,6 @@
 [ext_resource type="PackedScene" uid="uid://bp5h0ickxola2" path="res://scenes/pantalla_muerte.tscn" id="14_mm8aj"]
 [ext_resource type="AudioStream" uid="uid://d2v61itmalgvg" path="res://assets/audio/SFX_Laser.mp3" id="15_iu068"]
 [ext_resource type="PackedScene" uid="uid://mk7lhyr1rlh" path="res://scenes/dron/dron.tscn" id="15_lpshy"]
-[ext_resource type="PackedScene" uid="uid://b0xcygqhcyom6" path="res://scenes/anuncio/ad.tscn" id="15_np2pn"]
 [ext_resource type="PackedScene" uid="uid://dcew2b8p0kg8s" path="res://scenes/spawnerenemigos/spawner_enemigos.tscn" id="16_onyy7"]
 [ext_resource type="Script" uid="uid://do0jiguq5me6j" path="res://scenes/levels/level_1.gd" id="17_level"]
 
@@ -2328,7 +2327,6 @@ scale = Vector2(3.245, 1)
 
 [node name="PantallaMuerte" parent="." unique_id=670193242 instance=ExtResource("14_mm8aj")]
 visible = false
-ad_scene = ExtResource("15_np2pn")
 
 [node name="dron" parent="." unique_id=648491918 instance=ExtResource("15_lpshy")]
 

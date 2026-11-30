@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dal6bwoeq6ua"
-path="res://.godot/imported/Interior_de_la_nave.jpg-f3c8e699de73c309cf4b43f24485e490.ctex"
+path="res://.godot/imported/Interior_de_la_nave.jpg-99f07cc4b0d39125bc17bb6582dc58e7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Menu/Interior_de_la_nave.jpg"
-dest_files=["res://.godot/imported/Interior_de_la_nave.jpg-f3c8e699de73c309cf4b43f24485e490.ctex"]
+source_file="res://assets/menu/Interior_de_la_nave.jpg"
+dest_files=["res://.godot/imported/Interior_de_la_nave.jpg-99f07cc4b0d39125bc17bb6582dc58e7.ctex"]
 
 [params]
 

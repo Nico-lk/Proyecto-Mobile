@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+
 const EscenaVomito := preload("res://scenes/boss/vomito.tscn")
 const EscenaGota := preload("res://scenes/boss/gota.tscn")
 const EscenaBicho := preload("res://scenes/enemy/enemy.tscn")

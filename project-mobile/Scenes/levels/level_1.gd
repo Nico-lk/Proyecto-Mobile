@@ -11,6 +11,28 @@ var drops_soltados: int = 0
 
 func _ready() -> void:
 	drops_soltados = 0
+	if Progreso.modo_boss:
+		Progreso.modo_boss = false
+		boss_spawned = true
+		call_deferred("_posicionar_en_boss")
+
+func _posicionar_en_boss() -> void:
+	var player = get_tree().get_first_node_in_group("player")
+	if player:
+		var marker = get_tree().get_first_node_in_group("spawn_boss")
+		if marker:
+			player.global_position = marker.global_position
+		else:
+			player.global_position = Vector2(390, -3250)
+		
+		var cam: Camera2D = player.get_node_or_null("Camera2D")
+		if cam:
+			cam.limit_top = -3900
+			cam.limit_bottom = -2380
+			cam.limit_left = 0
+			cam.limit_right = 768
+		
+		_activar_jefe(player)
 
 func puede_soltar_drop() -> bool:
 	return max_drops <= 0 or drops_soltados < max_drops

@@ -4,6 +4,7 @@ const RUTA := "user://progreso.cfg"
 
 var niveles := {}
 var partes := {"ala": 0, "colmillo": 0, "nucleo": 0}
+var modo_boss: bool = false
 
 const NOMBRES_PARTES := {
 	"ala": "Alas", "colmillo": "Colmillos", "nucleo": "Núcleos",

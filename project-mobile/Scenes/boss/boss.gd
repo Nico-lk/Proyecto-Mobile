@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+signal boss_muerto
 
 const EscenaVomito := preload("res://scenes/boss/vomito.tscn")
 const EscenaGota := preload("res://scenes/boss/gota.tscn")
@@ -350,4 +351,5 @@ func _morir() -> void:
 	t.parallel().tween_property(sprite, "scale", sprite.scale * 1.45, 0.9)
 
 	await get_tree().create_timer(2.0).timeout
+	boss_muerto.emit()
 	queue_free()

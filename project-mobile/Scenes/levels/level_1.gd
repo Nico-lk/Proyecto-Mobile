@@ -38,6 +38,7 @@ func _activar_jefe(player: Node2D) -> void:
 	var boss = EscenaBoss.instantiate()
 	boss.position = Vector2(390, -3300) # centro de la arena del boss
 	add_child(boss)
+	boss.boss_muerto.connect(player.pantalla_muerte.mostrar_victoria)
 
 	# Tween en la camara del jugador para enfocar la arena
 	var cam: Camera2D = player.get_node_or_null("Camera2D")

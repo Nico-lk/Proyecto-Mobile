@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dopyqmvut4xlj"]
 
 [ext_resource type="Script" uid="uid://1usi3xc7r26e" path="res://scenes/boss/gota.gd" id="1_gota"]
-[ext_resource type="Texture2D" uid="uid://d2eg8hktn7dds" path="res://Assets/sprites/Boss/vomito.png" id="2_sprite"]
+[ext_resource type="Texture2D" uid="uid://d2eg8hktn7dds" path="res://assets/sprites/Boss/vomito.png" id="2_sprite"]
 [ext_resource type="Shader" uid="uid://cbifwbwylqj3u" path="res://scenes/boss/goo.gdshader" id="3_goo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gota"]
@@ -10,7 +10,7 @@ shader_parameter/tinte = Color(0.6, 1, 0.35, 1)
 shader_parameter/progreso = 0.0
 shader_parameter/fuerza_ruido = 1.0
 
-[node name="Gota" type="Sprite2D"]
+[node name="Gota" type="Sprite2D" unique_id=650068879]
 material = SubResource("ShaderMaterial_gota")
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("2_sprite")

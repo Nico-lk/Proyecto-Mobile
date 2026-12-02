@@ -4,7 +4,8 @@ extends Area2D
 @export var alto: float = 10
 @export var duracion: float = 6.0
 @export var dano_tick: int = 5
-@export var intervalo: float = 0.5      
+@export var intervalo: float = 0.5
+@export var tiempo_expansion: float = 0.3   
 
 var _dentro: Array[Node2D] = []
 var _tiempo_tick: float = 0.0
@@ -27,7 +28,9 @@ func _ready() -> void:
 
 	# se expande al aparecer
 	scale = Vector2(0.2, 1.0)
-	create_tween().tween_property(self, "scale", Vector2.ONE, 0.3)
+	create_tween().tween_property(self, "scale", Vector2.ONE, tiempo_expansion)
+	
+	
 
 
 func _physics_process(delta: float) -> void:

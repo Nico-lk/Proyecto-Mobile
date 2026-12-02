@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ccgp66lvraxgo" path="res://scenes/boss/charco.gd" id="1_8vooj"]
 
-[node name="Charco" type="Node2D" unique_id=1961636189]
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1947184674]
+[node name="Area2D" type="Area2D" unique_id=1947184674]
 collision_layer = 0
 script = ExtResource("1_8vooj")

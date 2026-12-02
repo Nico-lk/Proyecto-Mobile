@@ -1,9 +1,9 @@
 extends Area2D
 
 const TAMANO := 56.0
-const TEX_ALA := preload("res://Assets/sprites/Drops/alas.png")
-const TEX_COLMILLO := preload("res://Assets/sprites/Drops/colmillo.png")
-const TEX_NUCLEO := preload("res://Assets/sprites/Drops/nucleo.png")
+const TEX_ALA := preload("res://assets/sprites/Drops/alas.png")
+const TEX_COLMILLO := preload("res://assets/sprites/Drops/colmillo.png")
+const TEX_NUCLEO := preload("res://assets/sprites/Drops/nucleo.png")
 
 var tipo: String = "ala"
 var cantidad: int = 1

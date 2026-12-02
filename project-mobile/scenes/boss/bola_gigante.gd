@@ -124,7 +124,7 @@ func _punto_suelo(desde: Vector2) -> Vector2:
 	var q := PhysicsRayQueryParameters2D.create(
 		desde + Vector2(0.0, -20.0),
 		desde + Vector2(0.0, 400.0))
-	q.collision_mask = 1                 # capa del suelo/plataformas: ajustala
+	q.collision_mask = 1                 # capa del suelo/plataformas
 	q.exclude = [get_rid()]
 	var r := espacio.intersect_ray(q)
 	if r:

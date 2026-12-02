@@ -6,9 +6,13 @@ const EscenaVomito := preload("res://scenes/boss/vomito.tscn")
 const EscenaGota := preload("res://scenes/boss/gota.tscn")
 const EscenaBicho := preload("res://scenes/enemy/enemy.tscn")
 const EscenaBola := preload("res://scenes/boss/bola_gigante.tscn")
+const EscenaCharco := preload("res://scenes/boss/charco.tscn")                
+const PlataformaCharco := preload("res://scenes/boss/plataforma_charco.gd")     
+
 
 const ATAQUES_POR_DESCANSO: int = 10
 const DURACION_DESCANSO: float = 2.0
+const PLATAFORMAS := [Vector2(-270, 80), Vector2(-90, 140), Vector2(90, 80), Vector2(270, 140)]
 
 @export var velocidad: float = 120.0
 @export var vida_maxima: int = 1000
@@ -25,6 +29,10 @@ const DURACION_DESCANSO: float = 2.0
 @export var prob_rafaga_fase2: float = 0.5
 @export var prob_rafaga_fase3: float = 0.7
 @export var vomitos_rafaga_fase3: int = 7
+@export var umbral_inundacion: float = 0.30
+@export var centro_x_arena: float = 390.0
+@export var ancho_arena: float = 780.0
+@export var duracion_inundacion: float = 30.0
 
 
 var vida_actual: int
@@ -39,6 +47,8 @@ var _espera_base: float
 var _fase: int = 1
 var _cambiando_fase: bool = false
 var _velocidad_base: float
+var _inundo: bool = false
+var _inundando: bool = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var punto_vomito: Marker2D = $PuntoVomito
@@ -122,7 +132,7 @@ func _physics_process(delta: float) -> void:
 		punto_vomito.position.x = abs(punto_vomito.position.x)
 
 func _on_timer_ataque_timeout() -> void:
-	if atacando or brillando or _muriendo or _descansando or _cambiando_fase:
+	if atacando or brillando or _muriendo or _descansando or _cambiando_fase or _inundando:
 		return
 	if _ataques >= ATAQUES_POR_DESCANSO:
 		_descansar()
@@ -298,6 +308,8 @@ func recibir_daño(cant: int) -> void:
 		_cambiar_fase(2)
 	elif _fase == 2 and ratio <= umbral_fase3:
 		_cambiar_fase(3)
+	if not _inundo and ratio <= umbral_inundacion:
+		_inundar()
 	var tween = create_tween()
 	tween.tween_property(sprite, "modulate", Color(1, 0.2, 0.2), 0.1)
 	tween.tween_property(sprite, "modulate", Color(1, 1, 1), 0.1)
@@ -307,6 +319,7 @@ func _morir() -> void:
 	if _muriendo:
 		return
 	_muriendo = true
+	get_tree().call_group("inundacion", "queue_free")
 	timer_ataque.stop()
 	set_physics_process(false)
 	_aleteo(false)
@@ -353,3 +366,84 @@ func _morir() -> void:
 	await get_tree().create_timer(2.0).timeout
 	boss_muerto.emit()
 	queue_free()
+
+func _y_suelo() -> float:
+	var q := PhysicsRayQueryParameters2D.create(
+		Vector2(centro_x_arena, global_position.y),
+		Vector2(centro_x_arena, global_position.y + 2500.0))
+	q.collision_mask = 1
+	q.exclude = [get_rid()]
+	var r := get_world_2d().direct_space_state.intersect_ray(q)
+	if r:
+		return r.position.y
+	return jugador.global_position.y + 60.0   # plan B
+
+
+func _inundar() -> void:
+	_inundo = true
+	_inundando = true
+
+	# espera a que termine el ataque en curso
+	while atacando:
+		if _muriendo:
+			return
+		await get_tree().process_frame
+	atacando = true
+
+	if _tween_descanso and _tween_descanso.is_valid():
+		_tween_descanso.kill()
+	_descansando = false
+	sprite.speed_scale = 1.0
+	_cambiar_animacion(&"ataque")
+	_sonar(sonido_grito)
+
+	# el jugador tiene 1 segundo para prepararse
+	await get_tree().create_timer(1.0).timeout
+	if _muriendo or not is_inside_tree():
+		return
+
+	var escena := get_tree().current_scene
+	var y_suelo := _y_suelo()
+
+	# charco que cubre todo el piso y crece desde el centro
+	var c = EscenaCharco.instantiate()
+	c.ancho = ancho_arena
+	c.duracion = duracion_inundacion
+	c.tiempo_expansion = 1.5
+	c.add_to_group("inundacion")
+	escena.add_child(c)
+	c.global_position = Vector2(centro_x_arena, y_suelo + 4.0)
+
+	# plataformas que emergen del charco
+	for datos in PLATAFORMAS:
+		var p = PlataformaCharco.new()
+		p.vida = duracion_inundacion
+		p.add_to_group("inundacion")
+		escena.add_child(p)
+		p.modulate.a = 0.0
+		p.global_position = Vector2(centro_x_arena + datos.x, y_suelo + 10.0)
+		var t := p.create_tween()
+		t.tween_property(p, "global_position:y", y_suelo - datos.y, 0.8) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.parallel().tween_property(p, "modulate:a", 1.0, 0.4)
+
+	# baba escupida por el boss (decorativo)
+	_sonar(sonido_escupitajo)
+	for i in 24:
+		if _muriendo or not is_inside_tree():
+			return
+		var g := preload("res://scenes/boss/gota.tscn").instantiate()
+		g.duracion = randf_range(0.6, 1.0)
+		g.escala_inicial = randf_range(0.06, 0.16)
+		g.velocidad = Vector2(randf_range(-250.0, 250.0), randf_range(100.0, 500.0))
+		g.gravedad = 600.0
+		escena.add_child(g)
+		g.global_position = punto_vomito.global_position
+		await get_tree().create_timer(0.04).timeout
+
+	await get_tree().create_timer(0.5).timeout
+	if _muriendo or not is_inside_tree():
+		return
+	_cambiar_animacion(&"vuelo")
+	atacando = false
+	_inundando = false

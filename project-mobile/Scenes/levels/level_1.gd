@@ -10,6 +10,9 @@ var drops_soltados: int = 0
 @onready var trigger: Area2D = $Trigger
 
 func _ready() -> void:
+	
+	$AudioStreamPlayer.play()
+	
 	drops_soltados = 0
 	if Progreso.modo_boss:
 		Progreso.modo_boss = false

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://hw0najjfoc4y"
-path="res://.godot/imported/Ícono neón de doble disparo.png-1a715735012e8d611f03c2feec844273.ctex"
+path="res://.godot/imported/Ícono neón de doble disparo.png-8db59ded145d4967e5003764b302dd37.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/menu/iconos/Ícono neón de doble disparo.png"
-dest_files=["res://.godot/imported/Ícono neón de doble disparo.png-1a715735012e8d611f03c2feec844273.ctex"]
+source_file="res://Assets/Menu/Iconos/Ícono neón de doble disparo.png"
+dest_files=["res://.godot/imported/Ícono neón de doble disparo.png-8db59ded145d4967e5003764b302dd37.ctex"]
 
 [params]
 

@@ -34,7 +34,7 @@ func mostrar_victoria():
 	victoria.visible = true
 	derrota.visible = false
 	boton_revivir.visible = false
-	boton_reintentar.visible = true
+	boton_reintentar.visible = false
 	boton_salir.visible = false
 	boton_volver.visible = true   
 	mostrar()
@@ -75,4 +75,5 @@ func _on_ad_finished(completado: bool) -> void:
 func _on_button_volver_pressed() -> void:
 	$CenterContainer/VBoxContainer/ButtonVolver/AudioStreamPlayer.play()
 	await get_tree().create_timer(0.3).timeout
+	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/menu/interfaz_nave.tscn")

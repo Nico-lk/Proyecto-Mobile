@@ -18,7 +18,6 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemigos") and body.has_method("recibir_daño"):
 		body.recibir_daño(daño)
-		print(daño)
 		queue_free()
 	elif not body.is_in_group("player"):
 		queue_free()

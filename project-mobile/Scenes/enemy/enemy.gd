@@ -157,7 +157,6 @@ func pegarse() -> void:
 		jugador.add_collision_exception_with(self)
 	if jugador.has_method("registrar_sanguijuela"):
 		jugador.registrar_sanguijuela(self)
-	print(name, " se pegó al jugador")
 
 func despegar() -> void:
 	pegado = false

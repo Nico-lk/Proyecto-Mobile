@@ -41,8 +41,6 @@ func _ready() -> void:
 	vida_actual = vida_maxima
 	if pantalla_muerte and pantalla_muerte.has_signal("revivir"):
 		pantalla_muerte.revivir.connect(revivir)
-	var f := animated_sprite.sprite_frames
-	print("SpriteFrames: ", f.resource_path, " | idle speed: ", f.get_animation_speed(&"idle"))
 
 func _physics_process(delta: float) -> void:
 	
@@ -50,8 +48,6 @@ func _physics_process(delta: float) -> void:
 
 	var input_dir := Input.get_axis("ui_left", "ui_right")
 	velocity.x = input_dir * speed
-
-	var is_aiming_up := Input.is_action_pressed("ui_up")
 
 	if Input.is_action_pressed("saltar") and is_on_floor():
 		jump_type = "side" if input_dir != 0 else "front"
@@ -65,7 +61,7 @@ func _physics_process(delta: float) -> void:
 		intentar_sacudir()
 
 	move_and_slide()
-	update_animations(input_dir, is_aiming_up)
+	update_animations(input_dir)
 
 func registrar_sanguijuela(s: Node2D) -> void:
 	if s not in sanguijuelas:
@@ -89,7 +85,7 @@ func intentar_sacudir() -> void:
 			var dir = (s.global_position - global_position).normalized() + Vector2.UP * 0.5
 			s.sacudir(dir.normalized())
 
-func update_animations(input_dir: float, is_aiming_up: bool) -> void:
+func update_animations(input_dir: float) -> void:
 	if input_dir > 0:
 		animated_sprite.flip_h = true
 	elif input_dir < 0:
@@ -100,11 +96,6 @@ func update_animations(input_dir: float, is_aiming_up: bool) -> void:
 			_play(&"salto_lateral", salto_lateral_fps)
 		else:
 			_play(&"salto_frente", salto_frente_fps)
-	elif is_aiming_up:
-		if input_dir != 0:
-			_play(&"aiming_up", aiming_up_fps)
-		else:
-			_play(&"aim_up", aim_up_fps)
 	elif input_dir != 0:
 		_play(&"walk", walk_fps)
 	else:

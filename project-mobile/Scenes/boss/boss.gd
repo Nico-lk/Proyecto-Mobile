@@ -33,6 +33,7 @@ const PLATAFORMAS := [Vector2(-270, 80), Vector2(-90, 140), Vector2(90, 80), Vec
 @export var centro_x_arena: float = 390.0
 @export var ancho_arena: float = 780.0
 @export var duracion_inundacion: float = 30.0
+#@export var y_suelo_arena: float = 600.0
 
 
 var vida_actual: int
@@ -367,18 +368,6 @@ func _morir() -> void:
 	boss_muerto.emit()
 	queue_free()
 
-func _y_suelo() -> float:
-	var q := PhysicsRayQueryParameters2D.create(
-		Vector2(centro_x_arena, global_position.y),
-		Vector2(centro_x_arena, global_position.y + 2500.0))
-	q.collision_mask = 1
-	q.exclude = [get_rid()]
-	var r := get_world_2d().direct_space_state.intersect_ray(q)
-	if r:
-		return r.position.y
-	return jugador.global_position.y + 60.0   # plan B
-
-
 func _inundar() -> void:
 	_inundo = true
 	_inundando = true
@@ -403,7 +392,7 @@ func _inundar() -> void:
 		return
 
 	var escena := get_tree().current_scene
-	var y_suelo := _y_suelo()
+	var y_suelo := -2444
 
 	# charco que cubre todo el piso y crece desde el centro
 	var c = EscenaCharco.instantiate()

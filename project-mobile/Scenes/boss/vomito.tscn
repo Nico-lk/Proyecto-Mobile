@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" uid="uid://tq7johcswip8" path="res://scenes/boss/vomito.gd" id="1_vomito"]
-[ext_resource type="Texture2D" uid="uid://d2eg8hktn7dds" path="res://Assets/sprites/Boss/vomito.png" id="2_sprite"]
+[ext_resource type="Texture2D" uid="uid://d2eg8hktn7dds" path="res://assets/sprites/Boss/vomito.png" id="2_sprite"]
 [ext_resource type="Shader" uid="uid://cbifwbwylqj3u" path="res://scenes/boss/goo.gdshader" id="3_goo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vomito"]

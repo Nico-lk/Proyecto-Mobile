@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bt5v6m30phdum"]
 
 [ext_resource type="Script" uid="uid://c154if3538c86" path="res://scenes/enemy/enemy.gd" id="1_muyyy"]
-[ext_resource type="SpriteFrames" uid="uid://d037uem1q7edk" path="res://Assets/sprites/Enemigo/spritesheet.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" uid="uid://d037uem1q7edk" path="res://assets/sprites/Enemigo/spritesheet.tres" id="2_frames"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nyv6y"]
 size = Vector2(144, 20)

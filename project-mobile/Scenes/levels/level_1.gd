@@ -52,7 +52,6 @@ func _on_trigger_body_entered(body: Node2D) -> void:
 		_activar_jefe.call_deferred(body)
 
 func _activar_jefe(player: Node2D) -> void:
-	print("ACTIVAR JEFE llamado")
 	# Frena el spawn y limpia los bichos que quedaron abajo
 	get_tree().call_group("spawners", "detener")
 	for e in get_tree().get_nodes_in_group("enemigos"):

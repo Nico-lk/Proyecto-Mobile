@@ -48,7 +48,7 @@ func _on_detector_body_entered(body: Node2D) -> void:
 func romper() -> void:
 	rompiendose = true
 
-	# 1. Vibrar (la plataforma sigue moviéndose mientras vibra)
+	# Vibrar
 	var pasos := 8
 	var duracion_paso := tiempo_antes_de_romper / pasos
 	var vibracion := create_tween()
@@ -58,11 +58,11 @@ func romper() -> void:
 	vibracion.tween_property(sprite, "position:x", pos_sprite.x, 0.02)
 	await vibracion.finished
 
-	# 2. Se detiene y pierde la colisión: el jugador cae
+	# Se detiene y pierde la colisión: el jugador cae
 	moviendose = false
 	colision.set_deferred("disabled", true)
 
-	# 3. Cae y se desvanece
+	# Cae y se desvanece
 	var caida := create_tween().set_parallel()
 	caida.tween_property(sprite, "position:y", pos_sprite.y + 80.0, 0.5)
 	caida.tween_property(sprite, "modulate:a", 0.0, 0.5)
@@ -72,7 +72,7 @@ func romper() -> void:
 		queue_free()
 		return
 
-	# 4. Reaparece en el punto de inicio del recorrido
+	# Reaparece en el punto de inicio del recorrido
 	await get_tree().create_timer(tiempo_respawn).timeout
 	position.x = x_izquierda
 	direccion = 1

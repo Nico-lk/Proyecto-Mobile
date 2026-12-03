@@ -10,14 +10,14 @@ config_version=5
 
 [application]
 
-config/name="Project Mobile"
+config/name="Uram"
 run/main_scene="uid://dy5mli84l0060"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
-MusicaDeInerfaz="*uid://ddoifhoh3hb0l"
+MusicaDeInterfaz="*uid://ddoifhoh3hb0l"
 AvisoSacudir="*uid://cfgg5pjw43ygd"
 AvisoDrops="*uid://spf2xrj2xrid"
 Progreso="*uid://bmkjub56af7ae"

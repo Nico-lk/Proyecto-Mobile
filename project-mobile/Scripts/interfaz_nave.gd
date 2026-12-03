@@ -3,7 +3,7 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	MusicaDeInerfaz.reproducir()
+	MusicaDeInterfaz.reproducir()
 
 func _on_panel_niveles_pressed() -> void:
 	$Lienzo/Panel_Niveles/AudioStreamPlayer.play()
@@ -20,7 +20,7 @@ func _on_impresora_pressed() -> void:
 func _on_salir_al_menu_pressed() -> void:
 	$Lienzo/Salir_Al_Menu/AudioStreamPlayer.play()
 	await get_tree().create_timer(0.5).timeout
-	MusicaDeInerfaz.detener()
+	MusicaDeInterfaz.detener()
 	get_tree().change_scene_to_file("res://scenes/menu/menu.tscn")
 
 

@@ -1,22 +1,19 @@
 [gd_scene format=3 uid="uid://dejaq70jmhoto"]
 
-[ext_resource type="Script" uid="uid://38u3cf6rott2" path="res://Scripts/drop.gd" id="1_xwhg1"]
+[ext_resource type="Script" uid="uid://38u3cf6rott2" path="res://scripts/drop.gd" id="1_xwhg1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m2g58"]
 radius = 26.0
 
-[node name="Drop" type="Area2D"]
+[node name="Drop" type="Area2D" unique_id=599505477]
 collision_layer = 0
-collision_mask = 1
 script = ExtResource("1_xwhg1")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1732047923]
 z_index = 5
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2104955834]
 shape = SubResource("CircleShape2D_m2g58")
 
-[node name="Piso" type="RayCast2D" parent="."]
-enabled = true
-collision_mask = 1
+[node name="Piso" type="RayCast2D" parent="." unique_id=1854403807]
 target_position = Vector2(0, 26)

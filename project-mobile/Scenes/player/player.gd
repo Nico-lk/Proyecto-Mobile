@@ -177,4 +177,6 @@ func revivir() -> void:
 
 
 func _on_button_pressed() -> void:
+	AvisoSacudir.ocultar()
+	AvisoDrops.ocultar()
 	get_tree().change_scene_to_file("res://scenes/menu/menu.tscn")

@@ -60,10 +60,10 @@ offset_bottom = -2421.0
 
 [node name="Button" type="Button" parent="CanvasLayer" unique_id=2060112533]
 modulate = Color(1, 1, 1, 0.5058824)
-offset_left = 292.0
-offset_top = -1200.0
-offset_right = 1554.0
-offset_bottom = 62.0
+offset_left = 274.0
+offset_top = -1178.0001
+offset_right = 1536.0
+offset_bottom = 83.99988
 scale = Vector2(0.06, 0.06)
 theme_override_font_sizes/font_size = 30
 icon = ExtResource("4_p47bc")

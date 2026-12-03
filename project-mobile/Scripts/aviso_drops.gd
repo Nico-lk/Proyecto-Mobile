@@ -44,3 +44,7 @@ func mostrar(texto: String, color: Color = Color.WHITE) -> void:
 	t.tween_interval(1.5)
 	t.tween_property(l, "modulate:a", 0.0, 0.5)
 	t.tween_callback(l.queue_free)
+
+func ocultar() -> void:
+	for hijo in _caja.get_children():
+		hijo.queue_free()

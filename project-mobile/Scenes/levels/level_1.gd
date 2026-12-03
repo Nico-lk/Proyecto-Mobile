@@ -53,10 +53,10 @@ func _on_trigger_body_entered(body: Node2D) -> void:
 		_activar_jefe.call_deferred(body)
 
 func _activar_jefe(player: Node2D) -> void:
-	# Frena el spawn y limpia los bichos que quedaron abajo
+	# Frena todos los spawners y limpia todos los bichos
 	get_tree().call_group("spawners", "detener")
 	for e in get_tree().get_nodes_in_group("enemigos"):
-		if e.has_method("desvanecer") and e.global_position.y > player.global_position.y + 200.0:
+		if e.has_method("desvanecer"):
 			e.desvanecer()
 
 	# Instanciar el Boss en la arena
@@ -70,4 +70,4 @@ func _activar_jefe(player: Node2D) -> void:
 	if cam:
 		var tween = create_tween().set_parallel(true)
 		tween.tween_property(cam, "limit_top", -3900.0, 1.0)
-		tween.tween_property(cam, "limit_bottom", -2420.0, 1.0)
+		tween.tween_property(cam, "limit_bottom", -2370.0, 1.0)

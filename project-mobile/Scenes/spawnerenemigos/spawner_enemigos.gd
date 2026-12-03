@@ -8,10 +8,14 @@ extends Node2D
 @onready var timer: Timer = $Timer
 
 func _ready() -> void:
+	add_to_group("spawners")          # <-- nuevo
 	timer.wait_time = intervalo
 	timer.one_shot = false
 	timer.timeout.connect(_on_timer_timeout)
 	timer.start()
+
+func detener() -> void:               # <-- nuevo
+	timer.stop()
 
 func _on_timer_timeout() -> void:
 	if escena_enemigo == null:

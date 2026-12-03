@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c0h0il2e5sler" path="res://scenes/Laser/Laser.tscn" id="4_laser"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ykry"]
-radius = 650.0
+radius = 873.0023
 
 [node name="dron" type="CharacterBody2D" unique_id=648491918]
 collision_layer = 18

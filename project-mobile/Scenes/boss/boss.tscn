@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://cyd2jwi0mp6hj" path="res://assets/audio/Music_Boss_1.mp3" id="7_wf233"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_boss"]
-radius = 133.06013
+radius = 84.21401
 
 [node name="Boss" type="CharacterBody2D" unique_id=624130821 groups=["enemigos"]]
 collision_layer = 2
@@ -22,7 +22,7 @@ animation = &"vuelo"
 autoplay = "vuelo"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=548362650]
-position = Vector2(7, -53)
+position = Vector2(8, -115)
 shape = SubResource("CircleShape2D_boss")
 
 [node name="PuntoVomito" type="Marker2D" parent="." unique_id=1735304388]
@@ -50,3 +50,4 @@ max_distance = 3000.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=455049273]
 stream = ExtResource("7_wf233")
+parameters/looping = true

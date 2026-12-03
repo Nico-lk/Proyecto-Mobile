@@ -2357,6 +2357,7 @@ position = Vector2(390, -2576)
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=375656666]
 stream = ExtResource("18_np2pn")
 volume_db = -10.0
+parameters/looping = true
 
 [node name="CanvasLayer" parent="." unique_id=525580885 instance=ExtResource("19_v6ha0")]
 

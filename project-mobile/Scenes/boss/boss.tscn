@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://vpr8rwrx05p5" path="res://assets/sonidos/boss/boss_splitter.mp3" id="4_b0avf"]
 [ext_resource type="AudioStream" uid="uid://txra8gvtbsm8" path="res://assets/sonidos/boss/boss_flapping.mp3" id="5_pq5c1"]
 [ext_resource type="AudioStream" uid="uid://bl0s58ergp2nc" path="res://assets/sonidos/boss/boss_explosion.mp3" id="6_edl6j"]
+[ext_resource type="AudioStream" uid="uid://cyd2jwi0mp6hj" path="res://assets/audio/Music_Boss_1.mp3" id="7_wf233"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_boss"]
 radius = 133.06013
@@ -46,3 +47,6 @@ max_distance = 3000.0
 [node name="SonidoExplosion" type="AudioStreamPlayer2D" parent="." unique_id=1363826983]
 stream = ExtResource("6_edl6j")
 max_distance = 3000.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=455049273]
+stream = ExtResource("7_wf233")

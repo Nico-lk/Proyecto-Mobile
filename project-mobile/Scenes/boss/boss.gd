@@ -60,6 +60,7 @@ var _inundando: bool = false
 @onready var sonido_explosion: AudioStreamPlayer2D = $SonidoExplosion
 
 func _ready() -> void:
+	$AudioStreamPlayer.play()
 	vida_actual = vida_maxima
 	_velocidad_base = velocidad
 	add_to_group("enemigos")

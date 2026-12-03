@@ -20,6 +20,7 @@ func _ready() -> void:
 		call_deferred("_posicionar_en_boss")
 
 func _posicionar_en_boss() -> void:
+	$AudioStreamPlayer.stop()
 	var player = get_tree().get_first_node_in_group("player")
 	if player:
 		var marker = get_tree().get_first_node_in_group("spawn_boss")

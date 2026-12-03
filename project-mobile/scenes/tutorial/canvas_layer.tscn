@@ -28,17 +28,19 @@ script = ExtResource("1_lkjeb")
 
 [node name="moverse" type="Label" parent="ColorRect" unique_id=44065410]
 layout_mode = 0
-offset_left = -280.0
-offset_top = 1249.0
-offset_right = -107.0
-offset_bottom = 1298.0
+offset_left = -320.0
+offset_top = 1107.0
+offset_right = -147.0
+offset_bottom = 1156.0
+scale = Vector2(1.5, 1.5)
 text = "Arrastra para moverte
 "
 
 [node name="saltar" type="Label" parent="ColorRect" unique_id=1242142616]
 layout_mode = 0
-offset_left = 130.0
-offset_top = 1249.0
-offset_right = 254.0
-offset_bottom = 1272.0
+offset_left = 110.0
+offset_top = 1107.0
+offset_right = 234.0
+offset_bottom = 1130.0
+scale = Vector2(1.5, 1.5)
 text = "Toca para saltar"

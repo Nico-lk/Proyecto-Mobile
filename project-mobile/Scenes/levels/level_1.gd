@@ -70,4 +70,4 @@ func _activar_jefe(player: Node2D) -> void:
 	if cam:
 		var tween = create_tween().set_parallel(true)
 		tween.tween_property(cam, "limit_top", -3900.0, 1.0)
-		tween.tween_property(cam, "limit_bottom", -2380.0, 1.0)
+		tween.tween_property(cam, "limit_bottom", -2420.0, 1.0)

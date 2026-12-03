@@ -127,9 +127,9 @@ expand_icon = true
 [node name="Volver" type="Button" parent="Lienzo" unique_id=1571761689]
 material = SubResource("ShaderMaterial_jq8tk")
 layout_mode = 0
-offset_top = 1055.0
+offset_top = 1220.0
 offset_right = 765.0
-offset_bottom = 1364.0
+offset_bottom = 1529.0
 theme_override_fonts/font = ExtResource("1_phunf")
 theme_override_font_sizes/font_size = 130
 text = "Volver"

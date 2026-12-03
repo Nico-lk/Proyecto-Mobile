@@ -3,16 +3,18 @@
 [ext_resource type="Script" uid="uid://bv3tmuiq2rnnt" path="res://scenes/player/player.gd" id="1"]
 [ext_resource type="SpriteFrames" uid="uid://6mkowgsdrskc" path="res://assets/player/player_frames.tres" id="2_dovo2"]
 [ext_resource type="PackedScene" uid="uid://dy1sg7jiohkcf" path="res://scenes/hud/hud.tscn" id="4_lvxji"]
+[ext_resource type="Texture2D" uid="uid://c57a8go7vhosh" path="res://assets/Menu/Iconos/volver_menu.png" id="4_p47bc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kifso"]
 radius = 27.0
 height = 134.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lvxji"]
-size = Vector2(3300, 15000)
+size = Vector2(3300, 20000)
 
 [node name="Player" type="CharacterBody2D" unique_id=1165410864 groups=["player"]]
-collision_layer = 9
+collision_layer = 25
+collision_mask = 17
 script = ExtResource("1")
 jump_velocity_front = -700.0
 jump_velocity_side = -750.0
@@ -57,11 +59,13 @@ offset_right = -878.0
 offset_bottom = -2421.0
 
 [node name="Button" type="Button" parent="CanvasLayer" unique_id=2060112533]
-offset_left = 289.0
-offset_top = -1199.0
-offset_right = 367.58066
-offset_bottom = -1141.0
+modulate = Color(1, 1, 1, 0.5058824)
+offset_left = 292.0
+offset_top = -1200.0
+offset_right = 1554.0
+offset_bottom = 62.0
+scale = Vector2(0.06, 0.06)
 theme_override_font_sizes/font_size = 30
-text = "Salir"
+icon = ExtResource("4_p47bc")
 
 [connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]

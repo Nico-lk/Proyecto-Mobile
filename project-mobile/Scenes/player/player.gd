@@ -13,6 +13,7 @@ extends CharacterBody2D
 var sanguijuelas: Array[Node2D] = []
 var sacudidas: int = 0
 var tiempo_sacudida: float = 0.0
+var _ultima_dir_sacudida: int = 0
 
 signal vida_cambiada(actual: int, maxima: int)
 
@@ -56,19 +57,26 @@ func _physics_process(delta: float) -> void:
 		tiempo_sacudida -= delta
 		if tiempo_sacudida <= 0.0:
 			sacudidas = 0
+	if tiempo_sacudida > 0.0:
+		tiempo_sacudida -= delta
+	if tiempo_sacudida <= 0.0:
+			sacudidas = 0
 
-	if Input.is_action_just_pressed("saltar") or Input.is_action_just_pressed("ui_accept"):
-		intentar_sacudir()
+	_detectar_sacudida(input_dir)
 
 	move_and_slide()
 	update_animations(input_dir)
 
+
 func registrar_sanguijuela(s: Node2D) -> void:
 	if s not in sanguijuelas:
 		sanguijuelas.append(s)
+	AvisoSacudir.mostrar()
 
 func quitar_sanguijuela(s: Node2D) -> void:
 	sanguijuelas.erase(s)
+	if sanguijuelas.is_empty():
+		AvisoSacudir.ocultar()
 
 func intentar_sacudir() -> void:
 	sanguijuelas = sanguijuelas.filter(func(s): return is_instance_valid(s))
@@ -84,6 +92,19 @@ func intentar_sacudir() -> void:
 		for s in sanguijuelas.duplicate():
 			var dir = (s.global_position - global_position).normalized() + Vector2.UP * 0.5
 			s.sacudir(dir.normalized())
+
+
+func _detectar_sacudida(input_dir: float) -> void:
+	var dir := 0
+	if input_dir > 0.5:
+		dir = 1
+	elif input_dir < -0.5:
+		dir = -1
+
+	if dir != 0 and dir != _ultima_dir_sacudida:
+		if _ultima_dir_sacudida != 0:
+			intentar_sacudir()   # cambió de lado: cuenta como una sacudida
+		_ultima_dir_sacudida = dir
 
 func update_animations(input_dir: float) -> void:
 	if input_dir > 0:
@@ -135,6 +156,7 @@ func morir() -> void:
 	if muerto:
 		return
 	muerto = true
+	AvisoSacudir.ocultar()
 	Progreso.guardar()
 	set_physics_process(false)
 	velocity = Vector2.ZERO

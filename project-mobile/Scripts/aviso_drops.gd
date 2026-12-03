@@ -1,9 +1,8 @@
 extends CanvasLayer
 
 const MAX_AVISOS := 5
-const ANCHO := 360.0
-const MARGEN := 20.0
-const ALTO_SUPERIOR := 70.0   # distancia desde arriba
+const ANCHO := 500.0 
+const ALTO_SUPERIOR := 500.0 
 
 var _caja: VBoxContainer
 
@@ -20,12 +19,14 @@ func _ready() -> void:
 func _reubicar() -> void:
 	var pantalla := get_viewport().get_visible_rect().size
 	_caja.size = Vector2(ANCHO, 0.0)
-	_caja.position = Vector2(pantalla.x - ANCHO - MARGEN, ALTO_SUPERIOR)
+	# Centra la caja horizontalmente en la pantalla
+	_caja.position = Vector2((pantalla.x - ANCHO) / 2.0, ALTO_SUPERIOR)
 
 func mostrar(texto: String, color: Color = Color.WHITE) -> void:
 	var l := Label.new()
 	l.text = texto
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	# Centra el texto dentro del Label
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.add_theme_font_size_override("font_size", 28)
 	l.add_theme_color_override("font_color", color)

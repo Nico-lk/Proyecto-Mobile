@@ -11,6 +11,7 @@ radius = 800.0
 
 [node name="enemy" type="CharacterBody2D" unique_id=517784478 groups=["enemigos"]]
 collision_layer = 2
+collision_mask = 16
 script = ExtResource("1_muyyy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1870818354]

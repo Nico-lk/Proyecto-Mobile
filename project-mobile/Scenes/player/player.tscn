@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bv3tmuiq2rnnt" path="res://scenes/player/player.gd" id="1"]
 [ext_resource type="SpriteFrames" uid="uid://6mkowgsdrskc" path="res://assets/player/player_frames.tres" id="2_dovo2"]
-[ext_resource type="Texture2D" uid="uid://dhq378bqwlhx8" path="res://assets/menu/iconos/Icono retro de salto neón.png" id="3_lvxji"]
 [ext_resource type="PackedScene" uid="uid://dy1sg7jiohkcf" path="res://scenes/hud/hud.tscn" id="4_lvxji"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kifso"]
 radius = 27.0
 height = 134.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lvxji"]
+size = Vector2(3300, 15000)
 
 [node name="Player" type="CharacterBody2D" unique_id=1165410864 groups=["player"]]
 collision_layer = 9
@@ -34,17 +36,18 @@ transform = Transform2D(1, 0, 0, 1, 400, 1200)
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="CanvasLayer" unique_id=974695341]
 offset_left = -402.99997
-offset_top = -7.000002
-offset_right = -109.976715
-offset_bottom = 231.95349
+offset_top = -165.00002
+offset_right = -195.44183
+offset_bottom = 165.81395
 scale = Vector2(1.72, 1.72)
 joystick_mode = 1
 initial_offset_ratio = Vector2(0.42, 0.71)
+visibility_mode = 1
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="CanvasLayer" unique_id=299455568]
-position = Vector2(163.00003, 217.99997)
+position = Vector2(180, -450)
 scale = Vector2(0.09968102, 0.0975374)
-texture_normal = ExtResource("3_lvxji")
+shape = SubResource("RectangleShape2D_lvxji")
 action = "saltar"
 
 [node name="HUD" parent="CanvasLayer" unique_id=829710169 instance=ExtResource("4_lvxji")]

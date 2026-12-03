@@ -5,6 +5,7 @@ const RUTA := "user://progreso.cfg"
 var niveles := {}
 var partes := {"ala": 0, "colmillo": 0, "nucleo": 0}
 var modo_boss: bool = false
+var tutorial_visto: bool = false # <--- NUEVO
 
 const NOMBRES_PARTES := {
 	"ala": "Alas", "colmillo": "Colmillos", "nucleo": "Núcleos",
@@ -70,6 +71,7 @@ func guardar() -> void:
 	var c := ConfigFile.new()
 	c.set_value("p", "partes", partes)
 	c.set_value("p", "niveles", niveles)
+	c.set_value("p", "tutorial_visto", tutorial_visto)
 	c.save(RUTA)
 
 func cargar() -> void:
@@ -82,3 +84,4 @@ func cargar() -> void:
 	var gn: Dictionary = c.get_value("p", "niveles", {})
 	for id in niveles:
 		niveles[id] = gn.get(id, 0)
+	tutorial_visto = c.get_value("p", "tutorial_visto", false)

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drx5gxfylvc21"
-path="res://.godot/imported/Impulso de salto neón.png-afc743bf1041792ed106df388f4aef2f.ctex"
+path="res://.godot/imported/Impulso de salto neón.png-f5bce617c62a513645ee93c675b55fff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/menu/iconos/Impulso de salto neón.png"
-dest_files=["res://.godot/imported/Impulso de salto neón.png-afc743bf1041792ed106df388f4aef2f.ctex"]
+source_file="res://assets/Menu/Iconos/Impulso de salto neón.png"
+dest_files=["res://.godot/imported/Impulso de salto neón.png-f5bce617c62a513645ee93c675b55fff.ctex"]
 
 [params]
 

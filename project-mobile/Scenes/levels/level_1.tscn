@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dcew2b8p0kg8s" path="res://scenes/spawnerenemigos/spawner_enemigos.tscn" id="16_onyy7"]
 [ext_resource type="Script" uid="uid://do0jiguq5me6j" path="res://scenes/levels/level_1.gd" id="17_level"]
 [ext_resource type="AudioStream" uid="uid://crpjguuj2rrgs" path="res://scenes/levels/musica_nivel_1.mp3" id="18_np2pn"]
+[ext_resource type="PackedScene" uid="uid://bgfs14agx2ns" path="res://scenes/tutorial/canvas_layer.tscn" id="19_v6ha0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sk5k4"]
 texture = ExtResource("4_6761a")
@@ -2343,5 +2344,7 @@ position = Vector2(390, -2576)
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=375656666]
 stream = ExtResource("18_np2pn")
 volume_db = -10.0
+
+[node name="CanvasLayer" parent="." unique_id=525580885 instance=ExtResource("19_v6ha0")]
 
 [connection signal="body_entered" from="Trigger" to="." method="_on_trigger_body_entered"]

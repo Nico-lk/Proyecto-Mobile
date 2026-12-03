@@ -55,3 +55,13 @@ offset_left = -358.0
 offset_top = -1161.0
 offset_right = -878.0
 offset_bottom = -2421.0
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=2060112533]
+offset_left = 289.0
+offset_top = -1199.0
+offset_right = 367.58066
+offset_bottom = -1141.0
+theme_override_font_sizes/font_size = 30
+text = "Salir"
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]

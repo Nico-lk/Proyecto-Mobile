@@ -2226,17 +2226,6 @@ polygon = PackedVector2Array(-1000, -30, 1000, -30, 1000, 30, -1000, 30)
 [node name="Player" parent="." unique_id=970159852 node_paths=PackedStringArray("pantalla_muerte") instance=ExtResource("1_player")]
 position = Vector2(326, 1180)
 pantalla_muerte = NodePath("../PantallaMuerte")
-speed = 300.0
-gravity = 980.0
-vida_maxima = 100
-sacudidas_necesarias = 3
-ventana_sacudida = 0.6
-idle_fps = 0.0
-walk_fps = 0.0
-salto_frente_fps = 0.0
-salto_lateral_fps = 0.0
-aiming_up_fps = 0.0
-aim_up_fps = 0.0
 
 [node name="ParedDerecha" type="StaticBody2D" parent="." unique_id=1333472340]
 position = Vector2(798, 13)
